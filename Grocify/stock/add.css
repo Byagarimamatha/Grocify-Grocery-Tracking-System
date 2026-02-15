@@ -1,0 +1,192 @@
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background & Layout */
+body, html {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: url('grocery.jpg') no-repeat center center fixed;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    text-decoration: none;   /* removes underline */
+    color: inherit;          /* uses normal text color */
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Profile dropdown */
+.user-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    font-weight: 600;
+}
+
+.dropdown {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    white-space: nowrap;     /* ✅ Prevents line breaks */
+    min-width: max-content;  /* ✅ Grows to fit longest item */
+    z-index: 999;
+}
+
+/*
+.user-dropdown:hover .dropdown {
+    display: flex;
+}
+*/
+
+.user-dropdown.active .dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown a {
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown a:hover {
+    background: #f0f8ff;
+}
+/* FORM CONTAINER */
+.add-form {
+    background: #ffffff;
+    margin: 40px auto;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    flex-grow: 1;
+}
+
+h2, h3 {
+    text-align: center;
+    color: #0e918c;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: #0e918c;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+button:hover {
+    background: #0b7f7a;
+}
+
+.success, .error {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+
+.bottom-links {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.bottom-links a {
+    text-decoration: none;
+    color: #0e918c;
+    font-weight: bold;
+}
+
+/* TABLE STYLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+/* FOOTER */
+.footer {
+    background: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #000000;
+}
+
+/* RESPONSIVE FIXES */
+@media (max-width: 600px) {
+    .user-icon {
+        font-size: 14px;
+        max-width: 100px;
+    }
+
+    .add-form {
+        padding: 25px 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}

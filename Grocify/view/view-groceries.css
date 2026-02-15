@@ -1,0 +1,316 @@
+/* Add this to view-groceries.css */
+.hidden {
+  display: none !important;
+}
+/* Base Styles */
+/* Body as flex container with column layout */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: url('../stock/grocery.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main container should flex-grow to fill available space */
+.container {
+    max-width: 960px;
+    margin: 80px auto 20px auto; /* Added bottom margin for spacing */
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    flex: 1 0 auto; /* flex-grow:1, flex-shrink:0, flex-basis:auto */
+}
+
+h2 {
+    color: #0e918c;
+    text-align: center;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+tr.low-stock td {
+    background: #ffe6e6;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+/* Actions */
+.actions button {
+    margin: 0 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background-color: #f39c12;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #f1c40f;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Slider Section */
+.slider-section {
+    margin-top: 10px;
+    display: block;
+    position: relative;
+    padding: 5px;
+}
+
+.slider-bar {
+    width: 100%;
+    appearance: none;
+    height: 10px;
+    border-radius: 8px;
+    background: #ccc;
+    outline: none;
+}
+
+.slider-bar::-webkit-slider-thumb {
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #0e918c;
+    cursor: pointer;
+}
+
+/* Slider Block View (readonly) */
+.tracker-bar {
+    display: flex;
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 4px 0;
+}
+
+.block {
+    flex: 1;
+}
+
+.block.red {
+    background-color: #e74c3c;
+}
+
+.block.yellow {
+    background-color: #f1c40f;
+}
+
+.block.green {
+    background-color: #2ecc71;
+}
+
+.block.gray {
+    background-color: #dfe6e9;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    margin: 0 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-actions button:first-child {
+    background: #0e918c;
+    color: white;
+}
+
+.modal-actions button:last-child {
+    background: #bdc3c7;
+    color: #333;
+}
+
+/* Header & Dropdown */
+
+/* HEADER */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    text-decoration: none;   /* removes underline */
+    color: inherit;          /* uses normal text color */
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Profile dropdown */
+.user-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    font-weight: 600;
+}
+
+.dropdown {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    white-space: nowrap;     /* ✅ Prevents line breaks */
+    min-width: max-content;  /* ✅ Grows to fit longest item */
+    z-index: 999;
+}
+
+/*
+.user-dropdown:hover .dropdown {
+    display: flex;
+}
+*/
+
+.user-dropdown.active .dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown a {
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown a:hover {
+    background: #f0f8ff;
+}
+/* Footer */
+/* FOOTER */
+.footer {
+    background: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #000000;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2ecc71;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.stock-preview {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+.low-stock {
+    background-color: #ffdddd; /* light red background */
+}
+#lowStockBanner {
+    background-color: #ffdddd;
+    color: #a00;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #a00;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
