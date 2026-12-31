@@ -3,9 +3,9 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);  
 session_start();
 require_once '../config/db.php'; 
-require_once '../phpmailer/src/Exception.php';
-require_once '../phpmailer/src/PHPMailer.php';
-require_once '../phpmailer/src/SMTP.php';
+require_once '../PHPMailer/src/Exception.php';
+require_once '../PHPMailer/src/PHPMailer.php';
+require_once '../PHPMailer/src/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -39,15 +39,18 @@ if (isset($_POST['register'])) {
             // Send OTP
             $mail = new PHPMailer(true);
             try {
+                $smtpUser = getenv('SMTP_USER') ?: '';
+                $smtpPass = getenv('SMTP_PASS') ?: '';
+                $smtpFrom = getenv('SMTP_FROM') ?: $smtpUser;
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
+                $mail->Host = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
                 $mail->SMTPAuth = true;
-                $mail->Username = 'nithyaa3023@gmail.com'; 
-                $mail->Password = 'hoiu adoo nvhg xadf';    
+                $mail->Username = $smtpUser;
+                $mail->Password = $smtpPass;
                 $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                $mail->Port = (int)(getenv('SMTP_PORT') ?: 587);
 
-                $mail->setFrom('nithyaa3023@gmail.com', 'Grocify');
+                $mail->setFrom($smtpFrom ?: 'noreply@grocify.app', 'Grocify');
                 $mail->addAddress($email);
 
                 $mail->isHTML(true);
@@ -91,6 +94,7 @@ if (isset($_POST['verify_otp'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
     <title>Register | Grocify</title>
     <link rel="stylesheet" href="style.css"> <!-- ✅ CSS file in /auth folder -->

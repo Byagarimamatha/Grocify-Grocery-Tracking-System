@@ -4,13 +4,18 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);  
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../auth/login.php");
+    exit();
+}
+
 require '../config/db.php'; // or adjust path if needed
 
 $userId = $_SESSION['user_id'];
 
 $lowStockItems = [];
 
-$stmt = $conn->prepare("SELECT name, current_quantity, low_limit FROM groceries WHERE user_id = ? AND current_quantity <= low_limit");
+$stmt = $conn->prepare("SELECT name, unit, current_quantity, low_limit FROM groceries WHERE user_id = ? AND current_quantity <= low_limit");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
 
@@ -18,17 +23,12 @@ $result = $stmt->get_result();
 while ($row = $result->fetch_assoc()) {
     $lowStockItems[] = $row;
 }
-
-
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../auth/login.php");
-    exit();
-}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
     <title>Grocify Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">

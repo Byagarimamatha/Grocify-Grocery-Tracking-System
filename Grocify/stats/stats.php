@@ -1,14 +1,13 @@
 <?php
 session_start();
-require '../config/db.php';
-
-$userId = $_SESSION['user_id'];
-
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
 }
+
+require '../config/db.php';
+
+$userId = $_SESSION['user_id'];
 
 // Query 1: Get current quantities
 $currentSql = "SELECT name, unit, current_quantity FROM groceries WHERE user_id = ?";
@@ -78,6 +77,7 @@ while ($row = $chartResult->fetch_assoc()) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
     <title>Grocery Stats</title>
     <link rel="stylesheet" href="stats.css" />

@@ -1,14 +1,13 @@
 <?php
 session_start();
-require '../config/db.php';
-
-$userId = $_SESSION['user_id'];
-
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
 }
+
+require '../config/db.php';
+
+$userId = $_SESSION['user_id'];
 
 $sql = "
     SELECT 
@@ -49,6 +48,7 @@ $result = $stmt->get_result();
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
     <title>Monthly Usage</title>
     <link rel="stylesheet" href="monthwise.css">
