@@ -1,13 +1,13 @@
 <?php
 session_start();
-require '../config/db.php';
-
-$userId = $_SESSION['user_id'];
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
 }
+
+require '../config/db.php';
+
+$userId = $_SESSION['user_id'];
 $sql = "
     SELECT 
         DATE(gl.log_time) AS date,
