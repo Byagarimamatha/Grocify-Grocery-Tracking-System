@@ -28,6 +28,7 @@ while ($row = $result->fetch_assoc()) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8">
     <title>Grocify Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">

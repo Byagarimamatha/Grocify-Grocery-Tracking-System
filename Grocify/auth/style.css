@@ -9,7 +9,8 @@
 }
 
 body {
-  height: 100vh;
+  min-height: 100vh;
+  padding: 16px;
   background: linear-gradient(-45deg, #4c4cff, #38b6ff, #43e97b, #38b6ff);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
@@ -27,10 +28,9 @@ body {
 
 .auth-box {
   background: rgba(255, 255, 255, 0.95);
-  padding: 40px 35px;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 35px);
   border-radius: 15px;
-  width: 100%;
-  max-width: 420px;
+  width: min(92vw, 420px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
   animation: fadeIn 1s ease-in;

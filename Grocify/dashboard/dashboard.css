@@ -157,3 +157,16 @@ body {
     color: #c00;
     margin-bottom: 5px;
 }
+
+@media (max-width: 640px) {
+    .header {
+        padding: 10px 14px;
+    }
+    .dashboard-container {
+        margin: 16px;
+        padding: 16px;
+    }
+    .main-actions button {
+        width: 100%;
+    }
+}
